@@ -26,11 +26,10 @@ A revolutionary development-focused memory system that thinks in **minutes**, no
 - **Zero maintenance** (fully automatic)
 
 ## 🚀 Quick Start
-```bash
-# Install dependencies
-pip install -r requirements.txt
 
-# Requires Ollama with Qwen 2.5:3b
+\`\`\`bash
+# Install Ollama with Qwen 2.5:3b
+curl -fsSL https://ollama.com/install.sh | sh
 ollama pull qwen2.5:3b
 
 # Add your first feature
@@ -41,15 +40,16 @@ python3 memory.py status
 
 # Query what you're working on
 python3 memory.py query "What am I working on right now?"
-```
+\`\`\`
 
 ## 📖 Commands
-```bash
+
+\`\`\`bash
 python3 memory.py add <id> <title> <content>        # Add to HOT tier
 python3 memory.py add-tail <type> <text> <priority> # Update status
 python3 memory.py status                             # Show tiered view
 python3 memory.py query "your question"              # Ask with context
-```
+\`\`\`
 
 ## 🏗️ Architecture
 

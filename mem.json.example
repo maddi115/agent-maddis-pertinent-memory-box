@@ -87,21 +87,21 @@
       "title": "Login System",
       "content": "Building JWT-based authentication with email/password login. Supports session management, password hashing with bcrypt, rate limiting on failed attempts. Integrated with PostgreSQL users table. Includes remember-me functionality and logout endpoint.",
       "words": 29,
-      "tier": "hot",
+      "tier": "archive",
       "updated": "2025-10-22T00:24:09.180179+00:00"
     },
     "auth-oauth": {
       "title": "OAuth Integration",
       "content": "Added Google OAuth2 flow using passport.js. Handles callback URL, token exchange, user profile retrieval. Creates or updates user records automatically. Supports account linking for existing users. Includes error handling for invalid tokens.",
       "words": 32,
-      "tier": "hot",
+      "tier": "archive",
       "updated": "2025-10-22T00:24:10.783081+00:00"
     },
     "pagination": {
       "title": "API Pagination",
       "content": "Implemented cursor-based pagination for large datasets. Supports forward and backward navigation using encoded cursors. Returns hasNextPage and hasPreviousPage flags. Optimized queries with indexed columns. Default page size 50, configurable via query param.",
       "words": 32,
-      "tier": "hot",
+      "tier": "archive",
       "updated": "2025-10-22T00:24:12.149773+00:00"
     },
     "v30-architecture": {
@@ -146,8 +146,8 @@
   ],
   "system_version": "3.0",
   "recent_old_head": {
-    "summary": "Here is a summary of the recently completed features in 100 words:\n\nThe project includes three key features:\n1. **HEAD**: A compressed 50-word summary of all FOUNDATION sections, auto-updating with version tracking and fallback to manual updates.\n2. **TAIL**: Temporary status updates stored as live items with max 12 words per item, prioritized by priority levels (0.0-1.0).\n3. **FOUNDATION**: Permanent knowledge stored in focused sections, each up to 180 words, searchable via RRF algorithm and time decay.\n\nFeatures include auto-versioning for HEAD, smart duplicate detection and auto-replacement, file locking with fcntl for concurrency control, batch-add functionality reading pipe-delimited files, and enhanced quality-checking. The system uses Python-based memory/RAG assistant with local inference on RTX 3050 GPU, integrating Qwen 2.5:3b for efficient responses, and supports RRF retrieval algorithm for relevant information.\n\nOverall, the system is fully operational, scalable, and robust, ready to handle real project knowledge imports while maintaining consistent context without relying on external APIs or cloud services.",
-    "count": 11,
-    "updated": "2025-10-22T00:19:19.731330+00:00"
+    "summary": "The recently completed features include a robust login system that uses JWT-based authentication for email/password logins, supporting session management, password hashing with bcrypt, rate limiting on failed attempts, and integrates seamlessly with PostgreSQL users table. It also includes the 'remember-me' functionality and logout endpoint.\n\nAdditionally, OAuth integration was added using passport.js, which supports Google's OAuth2 flow by handling callback URLs, token exchanges, and user profile retrievals. This feature automatically creates or updates user records for existing users and allows account linking. Error handling is in place for invalid tokens.\n\nFinally, API pagination was implemented with cursor-based navigation for large datasets, enabling forward and backward traversal via encoded cursors. It supports default page sizes of 50 items with configurable options through query parameters. Queries are optimized by using indexed columns to enhance performance.",
+    "count": 3,
+    "updated": "2025-10-22T01:04:24.938411+00:00"
   }
 }
