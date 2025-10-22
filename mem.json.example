@@ -1,0 +1,153 @@
+{
+  "head": {
+    "version": 21,
+    "summary": "Test feature: time-based archival with tiered retrieval mechanism; another feature: time-weighted priority for recent content. Login system: JWT-auth via email/password, bcrypt hashing, rate limits, session management, remember-me, logout. OAuth integration: Google OAuth2 using passport.js, automatic user record updates, account linking, error handling.",
+    "words": 42,
+    "updated": "2025-10-22T00:24:12.100145+00:00"
+  },
+  "foundation": {
+    "project": {
+      "title": "My Project",
+      "content": "Building temporal memory system for efficient context management. Uses HEAD (50-word summary), TAIL (live status updates), and FOUNDATION (detailed knowledge sections) architecture. Powered by Qwen 3B running locally on RTX 3050 8GB GPU for fast, private responses. System uses RRF (Reciprocal Rank Fusion) retrieval algorithm to find relevant information quickly. Time decay feature weights recent content higher with 30-day half-life. All data stored in simple JSON format. Goal: maintain consistent context for AI queries without relying on external APIs or cloud services.",
+      "words": 82,
+      "updated": "2025-10-21T20:03:37.528496+00:00",
+      "tier": "archive"
+    },
+    "tech": {
+      "title": "Tech Stack",
+      "content": "Python-based memory/RAG assistant. Local inference via Ollama running Qwen 2.5:3b on RTX 3050. Retrieval uses keyword matching plus exponential time decay (no vector/semantic search). Data stored in a single JSON file (mem.json). Architecture: HEAD (\u226450 words, auto-updates), TAIL (\u226412 words, max 5, prioritized), FOUNDATION (50\u2013150 words). Safety: file locking (fcntl) prevents concurrent write corruption. Performance: batch-add and --no-auto-update reduce model calls. Commands include add, add-tail, batch-add, regen-head, view, query, status, quality-check, search.",
+      "words": 72,
+      "updated": "2025-10-21T21:37:34.149371+00:00",
+      "tier": "archive"
+    },
+    "status": {
+      "title": "Current Status",
+      "content": "System is fully operational. Successfully tested query system with Qwen 3B. Context building works correctly - HEAD, TAIL, and top 3 FOUNDATION sections are retrieved and sent to Qwen. Retrieval uses RRF algorithm with time decay for relevance scoring. Quality check feature implemented to validate section lengths. All core features working: add sections, update HEAD, manage TAIL items, query with full context. Ready to add real project knowledge and scale up usage.",
+      "words": 72,
+      "updated": "2025-10-21T20:03:37.625240+00:00",
+      "tier": "archive"
+    },
+    "head-feat": {
+      "title": "HEAD Feature",
+      "content": "HEAD stores compressed 50-word summary of all FOUNDATION sections. Always included in every query to Qwen for high-level context. AUTO-GENERATES using Qwen - regen-head reads all Foundation, prompts Qwen to compress to 50 words, shows preview with accept/reject/edit options. Auto-retries if over 50 words by asking Qwen for shorter version. Includes version tracking (v1, v2, v3...) that increments on each update. Strict 50-word limit enforced. Recommended minimum 30 words. Purpose: instant overview of entire knowledge base without sending hundreds of words. Acts like index card summary on top of detailed files. Fallback to manual input if Qwen unavailable.",
+      "words": 98,
+      "updated": "2025-10-21T20:36:25.501422+00:00",
+      "tier": "archive"
+    },
+    "tail-feat": {
+      "title": "TAIL Feature",
+      "content": "TAIL stores temporary status updates. Three types: working (what you're doing now), broken (blockers/issues), next (upcoming tasks). Each item limited to 12 words max. System keeps max 5 items, auto-sorted by priority (0.0-1.0). Items shown in queries to give Qwen current context about project state. Add with: python3 memory.py add-tail <type> <text> <priority>. Example: add-tail broken 'CI failing on M2 macs' 0.9. Updates HEAD display and query context automatically.",
+      "words": 69,
+      "updated": "2025-10-21T19:56:58.205776+00:00",
+      "tier": "archive"
+    },
+    "foundation-feat": {
+      "title": "FOUNDATION Feature",
+      "content": "FOUNDATION stores permanent knowledge in focused sections. Each section has ID, title, and content. Recommended length 50-150 words per section for optimal Qwen comprehension. Hard limit 200 words maximum. Too-short sections (<50w) confuse Qwen with insufficient context. Too-long sections (>180w) should be split into multiple focused sections. Searchable via RRF algorithm - keyword matching combined with time decay (30-day half-life). Query retrieval returns top 3 most relevant sections based on keyword matches and recency. Add sections with: python3 memory.py add <id> <title> <content>. View all sections or specific ones with view command. Each section tracks word count and last-updated timestamp automatically.",
+      "words": 101,
+      "updated": "2025-10-21T20:03:37.725024+00:00",
+      "tier": "archive"
+    },
+    "versioning": {
+      "title": "HEAD Versioning",
+      "content": "HEAD now includes version numbers that auto-increment on each regen-head command. Starts at v1, increments to v2, v3, etc. Display format: HEAD v5 (42/50w, 3m ago). Helps track major system state changes like git tags. Foundation and TAIL keep timestamps only (version not needed for granular content). Version stored in HEAD object as integer. Auto-migrates existing HEAD to v1 on first load. Useful for tracking project milestones and referencing past states.",
+      "words": 71,
+      "updated": "2025-10-21T20:13:01.930592+00:00",
+      "tier": "archive"
+    },
+    "working-features": {
+      "title": "System Architecture",
+      "content": "Three-layer temporal memory RAG. HEAD: 50-word compressed summary, AUTO-UPDATES when Foundation changes (v2.1+), version tracking increments automatically, validates word count, fallback to manual regen-head. TAIL: Live status tracking with working/broken/next types, 12-word limit per item, max 5 items, priority-based sorting (0.0-1.0), auto-expires overflow. FOUNDATION: Permanent knowledge storage, 50-150 word optimal range (200 max), RRF retrieval with keyword matching, 30-day exponential time decay, top-3 sections sent to queries. Commands: add (creates sections, triggers HEAD auto-update unless --no-auto-update), add-tail (status updates), batch-add (bulk import from file), regen-head (manual HEAD update), view (read content), query (ask Qwen with full context), status (overview with quality markers), quality-check (validate all sections), search (keyword lookup). Qwen 3B integration: local inference via Ollama, sees HEAD + TAIL + top 3 Foundation, context display shows what's sent, fast responses on RTX 3050 8GB. Storage: simple JSON file (mem.json), ~200 lines pure Python, no external dependencies except Ollama. File locking with fcntl prevents concurrent write corruption.",
+      "words": 157,
+      "updated": "2025-10-21T21:01:00.024299+00:00",
+      "tier": "archive"
+    },
+    "v24-features": {
+      "title": "System v2.4 Features",
+      "content": "File locking prevents concurrent write corruption using fcntl with 5-second timeout. Smart duplicate detection checks both title and content similarity with weighted scoring: 30% title, 70% content. Shows similarity breakdown to user before replacement. Batch operations via batch-add command reads pipe-delimited file format. Auto-skips sections under 30 words in batch mode. Flag --no-auto-update disables HEAD regeneration per add, allowing manual regen-head call once. Reduces Qwen calls from N to 1 for N sections, 3x-10x performance improvement. Enhanced add function returns success boolean for better error handling.",
+      "words": 86,
+      "updated": "2025-10-21T20:58:35.747709+00:00",
+      "tier": "archive"
+    },
+    "batch-format": {
+      "title": "Batch Add Format",
+      "content": "Create text file with pipe-delimited entries: id|title|content (one per line). Comments start with hash. Empty lines ignored. Each content section needs minimum 30 words or auto-skipped. Example file batch.txt with three entries: feat1|Title 1|Content... Run with: python3 memory.py batch-add batch.txt. System validates each entry, reports duplicates, skips invalid entries, then regenerates HEAD once at end. Much faster than individual adds for bulk imports.",
+      "words": 63,
+      "updated": "2025-10-21T20:58:35.817428+00:00",
+      "tier": "archive"
+    },
+    "version-history": {
+      "title": "Version History",
+      "content": "System evolution tracking. v2.0 introduced auto-regen HEAD using Qwen, HEAD versioning with incremental numbers, code version tracking with auto-documentation in TAIL. v2.1 added automatic HEAD regeneration when Foundation sections added or modified, eliminating manual regen-head calls for most workflows. v2.2 implemented smart duplicate detection using title and content similarity scoring, prompts user before replacing similar sections. v2.3 fixed batching performance issue, added file locking with fcntl for concurrent write protection, enhanced duplicate detection with weighted scoring algorithm. v2.4 improved batch-add to read from pipe-delimited files, added --no-auto-update flag for manual control, auto-skips sections under 30 words in batch mode, reduced Qwen API calls from N to 1 for batch operations achieving 3x-10x performance improvement. Current system: v2.4.",
+      "words": 117,
+      "updated": "2025-10-21T21:02:39.531753+00:00",
+      "tier": "archive"
+    },
+    "auth-login": {
+      "title": "Login System",
+      "content": "Building JWT-based authentication with email/password login. Supports session management, password hashing with bcrypt, rate limiting on failed attempts. Integrated with PostgreSQL users table. Includes remember-me functionality and logout endpoint.",
+      "words": 29,
+      "tier": "hot",
+      "updated": "2025-10-22T00:24:09.180179+00:00"
+    },
+    "auth-oauth": {
+      "title": "OAuth Integration",
+      "content": "Added Google OAuth2 flow using passport.js. Handles callback URL, token exchange, user profile retrieval. Creates or updates user records automatically. Supports account linking for existing users. Includes error handling for invalid tokens.",
+      "words": 32,
+      "tier": "hot",
+      "updated": "2025-10-22T00:24:10.783081+00:00"
+    },
+    "pagination": {
+      "title": "API Pagination",
+      "content": "Implemented cursor-based pagination for large datasets. Supports forward and backward navigation using encoded cursors. Returns hasNextPage and hasPreviousPage flags. Optimized queries with indexed columns. Default page size 50, configurable via query param.",
+      "words": 32,
+      "tier": "hot",
+      "updated": "2025-10-22T00:24:12.149773+00:00"
+    },
+    "v30-architecture": {
+      "title": "v3.0 Time-Based Architecture",
+      "content": "Revolutionary shift from 30-day decay to development-focused 40-minute tiers. HOT tier (0-10min) maintains priority 1.0 for active coding sessions. WARM tier (10-40min) uses exponential decay with 10-minute half-life. ARCHIVE tier (40min+) auto-triggers when sections idle, moving them to low-priority storage. RECENT-OLD-HEAD generates 100-word summaries of archived features, representing completed session work without cluttering active context. HEAD regenerates exclusively from HOT sections, ensuring summaries focus on current development only. Query retrieval prioritizes HOT tier first, includes RECENT-OLD-HEAD for session awareness, and only retrieves ARCHIVE when no active matches exist. System calculates age in minutes instead of days, matching real developer workflows. Auto-archive runs on startup and after each add operation, maintaining clean separation between active and historical work.",
+      "words": 117,
+      "tier": "hot",
+      "updated": "2025-10-22T00:30:02.906659+00:00"
+    }
+  },
+  "tail": [
+    {
+      "type": "working",
+      "text": "v2.3: File locking, batching fix",
+      "priority": 0.95,
+      "since": "2025-10-21T21:04:28.238922+00:00"
+    },
+    {
+      "type": "working",
+      "text": "v2.4: Batch files, 3x-10x faster",
+      "priority": 0.95,
+      "since": "2025-10-21T21:04:28.292062+00:00"
+    },
+    {
+      "type": "working",
+      "text": "v3.0: Live! Time tiers active",
+      "priority": 0.95,
+      "since": "2025-10-22T00:27:29.583005+00:00"
+    },
+    {
+      "type": "working",
+      "text": "v3.0: Live! Time tiers active",
+      "priority": 0.95,
+      "since": "2025-10-22T00:30:04.958462+00:00"
+    },
+    {
+      "type": "working",
+      "text": "Documenting completed features in system",
+      "priority": 0.9,
+      "since": "2025-10-21T20:07:01.280907+00:00"
+    }
+  ],
+  "system_version": "3.0",
+  "recent_old_head": {
+    "summary": "Here is a summary of the recently completed features in 100 words:\n\nThe project includes three key features:\n1. **HEAD**: A compressed 50-word summary of all FOUNDATION sections, auto-updating with version tracking and fallback to manual updates.\n2. **TAIL**: Temporary status updates stored as live items with max 12 words per item, prioritized by priority levels (0.0-1.0).\n3. **FOUNDATION**: Permanent knowledge stored in focused sections, each up to 180 words, searchable via RRF algorithm and time decay.\n\nFeatures include auto-versioning for HEAD, smart duplicate detection and auto-replacement, file locking with fcntl for concurrency control, batch-add functionality reading pipe-delimited files, and enhanced quality-checking. The system uses Python-based memory/RAG assistant with local inference on RTX 3050 GPU, integrating Qwen 2.5:3b for efficient responses, and supports RRF retrieval algorithm for relevant information.\n\nOverall, the system is fully operational, scalable, and robust, ready to handle real project knowledge imports while maintaining consistent context without relying on external APIs or cloud services.",
+    "count": 11,
+    "updated": "2025-10-22T00:19:19.731330+00:00"
+  }
+}

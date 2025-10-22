@@ -1,0 +1,21 @@
+# Don't commit personal data
+mem.json
+
+# Backup files
+*.bak
+*.tar.gz
+memory_v*.py
+
+# Lock files
+*.lock
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo

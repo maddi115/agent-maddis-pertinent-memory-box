@@ -1,0 +1,6 @@
+# No Python packages required - uses only stdlib!
+# Just need Ollama running locally with qwen2.5:3b
+
+# To install Ollama:
+# curl -fsSL https://ollama.com/install.sh | sh
+# ollama pull qwen2.5:3b
